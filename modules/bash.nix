@@ -1,4 +1,4 @@
-{ inputs, ... }: {
+{ inputs, dotfiles, ... }: {
   flake.homeModules.bash = { config, ... }: {
     programs.direnv = {
       enable = true;
@@ -19,6 +19,9 @@
         export COLORTERM='truecolor'
         # Makes history ignore duplicates and ones starting with whitespace
         export HISTCONTROL='ignoreboth'  
+
+        # Make scripts available
+        PATH=$PATH:${config.lib.file.mkOutOfStoreSymlink "${dotfiles}/scripts"}
       '';
     };
   };
