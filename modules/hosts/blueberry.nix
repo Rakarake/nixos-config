@@ -54,7 +54,7 @@ in {
            ports = [ 22 ];
          };
          users.users.root = {
-           openssh.authorizedKeys.keys = ssh-keys.rakarake;
+           #openssh.authorizedKeys.keys = ssh-keys.rakarake;
            openssh.authorizedKeys.keys = let ssh-keys = (import ../../ssh-keys.nix); in
              ssh-keys.rakarake ++
              ssh-keys.magarnicle;
