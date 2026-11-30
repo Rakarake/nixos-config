@@ -21,25 +21,6 @@
       wlr-randr --output ${leftMonitor} --mode 1920x1080@143.854996 --pos 0,0
     '';
     monitor-setup = pkgs.writeShellScriptBin "monitor-setup" monitorSetup;
-    extraConfig = ''
-      ${monitor-setup}/bin/monitor-setup &
-
-      # Monitor screenshots
-      riverctl map normal Super R       spawn "grim -o ${leftMonitor} - | wl-copy"
-      riverctl map normal Super+Shift R spawn "grim -o ${leftMonitor}"
-      riverctl map normal Super T       spawn "grim -o ${mainMonitor} - | wl-copy"
-      riverctl map normal Super+Shift T spawn "grim -o ${mainMonitor}"
-
-      # Default app locations
-      riverctl rule-add -app-id com.github.wwmm.easyeffects output ${leftMonitor}
-      riverctl rule-add -app-id discord output ${leftMonitor}
-      #riverctl rule-add -app-id librewolf output ${mainMonitor}
-      #riverctl rule-add -app-id firefox output ${mainMonitor}
-      riverctl focus-output ${mainMonitor}
-
-      # Local AI slopbot
-      #OLLAMA_KEEP_ALIVE=5m ollama serve &
-    '';
     pkgs = import inputs.nixpkgs-unstable { system = "x86_64-linux"; config.allowUnfree = true; };
    in
     inputs.home-manager-unstable.lib.homeManagerConfiguration {
@@ -83,43 +64,11 @@
      ];
      inherit pkgs;
   };
+
   flake.nixosModules.cobblestone-generator = { pkgs, ... }: let
     #pkgs-unstable = import inputs.nixpkgs-unstable { system = pkgs.stdenv.hostPlatform.system; config.allowUnfree = true; };
   in {
     networking.hostName = "cobblestone-generator";
-
-    # Slop
-    systemd.services.llama-cpp = {
-      environment = {
-        XDG_CACHE_HOME = "/var/cache/llama-cpp";
-        MESA_SHADER_CACHE_DIR = "/var/cache/llama-cpp";
-      };
-    };
-    services.llama-cpp = {
-      package = pkgs.llama-cpp-vulkan;
-      enable = true;
-      settings = {
-        models-preset = (pkgs.formats.ini { }).generate "models-preset.ini" {
-          "gemma-4-E2B-it-Q8_0" = {
-            sleep-idle-seconds = 140;
-
-            # Smallest gemma
-            hf-repo = "unsloth/gemma-4-E2B-it-GGUF";
-            hf-file = "gemma-4-E2B-it-Q8_0.gguf";
-            temp = 1.0;
-            top-p = 0.95;
-            top-k = 64;
-            
-            # Big gemma
-            #hf-repo = "unsloth/gemma-4-26B-A4B-it-GGUF";
-            #hf-file = "gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf";
-            #temp = 1.0;
-            #top-p = 0.95;
-            #top-k = 64;
-          };
-        };
-      };
-    };
 
     # Switch emulator
     programs.eden = {
@@ -127,24 +76,21 @@
     };
 
     # Remote play
-    services.sunshine = {
-      enable = true;
-      autoStart = true;
-      capSysAdmin = true;
-      openFirewall = true;
-      settings = {
-        capture = "wlr";
-      };
-    };
-    users.users.rakarake = {
-      extraGroups = [ "uinput" ];
-    };
+    #services.sunshine = {
+    #  enable = true;
+    #  autoStart = true;
+    #  capSysAdmin = true;
+    #  openFirewall = true;
+    #  settings = {
+    #    capture = "wlr";
+    #  };
+    #};
+    #users.users.rakarake = {
+    #  extraGroups = [ "uinput" ];
+    #};
 
     # Linux kernel package
     #boot.kernelPackages = pkgs.linuxPackages_latest;
-
-    # Droidcam
-    programs.droidcam.enable = true;
 
     # Lact GPU
     services.lact.enable = true;
@@ -154,9 +100,6 @@
       enable = true;
       interval = "weekly"; # the default
     };
-
-    # Monero mining
-    boot.kernelModules = [ "msr" ];
 
     # Wireguard
     networking.firewall.allowedTCPPorts = [ 51820 ];
@@ -197,19 +140,10 @@
       gpu-screen-recorder-gtk
       #pkgs-unstable.ollama-rocm
       umr
-      # Slop
-      pkgs.llama-cpp-vulkan
     ];
     programs.gpu-screen-recorder = {
       enable = true;
       #ui.enable = true; # For overlay
-    };
-
-    # Guest User
-    users.users.guest = {
-      isNormalUser = true;
-      description = "Guest";
-      extraGroups = [ "networkmanager" ];
     };
 
     # Bootloader

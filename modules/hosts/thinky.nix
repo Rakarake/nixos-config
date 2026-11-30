@@ -4,13 +4,34 @@
     modules = [
       self.nixosModules.global
       self.nixosModules.desktop
-      self.nixosModules.thinky
       self.nixosModules.thinky-hardware
       #self.nixosModules.kde
       #self.nixosModules.cosmic
       self.nixosModules.hyprland
+      ({
+        networking.hostName = "thinky";
+
+        # Droidcam
+        programs.droidcam.enable = true;
+
+        # Enable SSD trimming
+        services.fstrim = {
+          enable = true;
+          interval = "weekly"; # the default
+        };
+
+        # Needed for network discovery
+        services.avahi.enable = true;
+        services.avahi.publish.enable = true;
+        services.avahi.publish.userServices = true;
+
+        # Bootloader
+        boot.loader.systemd-boot.enable = true;
+        boot.loader.efi.canTouchEfiVariables = true;
+      })
     ];
   };
+
   flake.homeConfigurations."rakarake@thinky" = let
     pkgs = import inputs.nixpkgs-unstable { system = "x86_64-linux"; config.allowUnfree = true; };
    in inputs.home-manager-unstable.lib.homeManagerConfiguration {
@@ -43,27 +64,6 @@
        })
      ];
      inherit pkgs;
-  };
-  flake.nixosModules.thinky = { pkgs, ... }: {
-    networking.hostName = "thinky";
-
-    # Droidcam
-    programs.droidcam.enable = true;
-
-    # Enable SSD trimming
-    services.fstrim = {
-      enable = true;
-      interval = "weekly"; # the default
-    };
-
-    # Needed for network discovery
-    services.avahi.enable = true;
-    services.avahi.publish.enable = true;
-    services.avahi.publish.userServices = true;
-
-    # Bootloader
-    boot.loader.systemd-boot.enable = true;
-    boot.loader.efi.canTouchEfiVariables = true;
   };
 
   flake.nixosModules.thinky-hardware = { config, lib, pkgs, modulesPath, ... }: {
