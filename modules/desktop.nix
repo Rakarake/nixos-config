@@ -133,7 +133,6 @@
       gcolor3
       handbrake
       video-trimmer
-      easyeffects
       file-roller
       rclone
       #gnome-clocks
@@ -146,9 +145,6 @@
       renderdoc
       qbittorrent
       discord
-      kdePackages.kate
-      kdePackages.kdenlive
-      poppler-utils # Needed for pdf RAG
       pkgs-unstable.yt-dlp
       pkgs-unstable.komikku
       libresprite
@@ -159,6 +155,21 @@
       skim
       exiftool  # Used by yazi for checking exif info
       p7zip-rar
+      inputs.glonkers.packages.${system}.default
+      vkquake
+
+      (pkgs.writeShellScriptBin "choose-camera" ''
+        scrcpy --no-window --video-source=camera --camera-size=1920x1080 --camera-facing=back --v4l2-sink=/dev/video1 --no-playback
+      '')
+      (pkgs.writeShellScriptBin "project-chooser" ''
+        dir=$(ls ~/Projects/ | rofi -dmenu -p "Choose project: ") && konsole -e sh -c "cd ~/Projects/$dir && tmux attach -t $dir || tmux new -s $dir"
+      '')
+      (pkgs.writeShellScriptBin "appimage-chooser" ''
+        app=$(ls ~/Programs/AppImages/ | rofi -dmenu); appimage-run ~/Programs/AppImages/$app
+      '')
+      (pkgs.writeShellScriptBin "open-notes" ''
+        konsole -e sh -c "cd ~/Notes/ && tmux attach -t notes || tmux new -s notes $EDITOR"
+      '')
 
       # Emulators
       #fceux -- put this in project flake instead, use retroarch for emulation
@@ -417,6 +428,10 @@
       # Hermes tui
       #inputs.hermes-agent.packages.${system}.default
       openssl # Hermes need this in PATH...
+      kdePackages.kate
+      kdePackages.kdenlive
+      easyeffects
+      poppler-utils # Needed for pdf RAG
     ];
 
     # Slop
@@ -454,6 +469,13 @@
 
     # Rescue kernel panics
     boot.crashDump.enable = true;
+
+    # Might help plasma be a little more responsive
+    boot.kernel.sysctl = {
+      "vm.swappiness" = 10;
+      "vm.vfs_cache_pressure" = 50;
+    };
+    services.power-profiles-daemon.enable = true;
 
     # GPG
     services.pcscd.enable = true;

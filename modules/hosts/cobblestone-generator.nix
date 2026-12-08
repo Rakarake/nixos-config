@@ -6,8 +6,8 @@
       self.nixosModules.desktop
       self.nixosModules.cobblestone-generator
       self.nixosModules.cobblestone-generator-hardware
-      self.nixosModules.hyprland
-      #self.nixosModules.kde
+      #self.nixosModules.hyprland
+      self.nixosModules.kde
       inputs.eden.nixosModules.default
     ];
   };
@@ -28,8 +28,8 @@
        self.homeModules.global
        self.homeModules.desktop
        self.homeModules.styling
-       #self.homeModules.kde
-       self.homeModules.hyprland
+       self.homeModules.kde
+       #self.homeModules.hyprland
        #self.homeModules.river
        ({ lib, ... }: let
          system = pkgs.stdenv.hostPlatform.system;
@@ -38,28 +38,34 @@
          home.username = "rakarake";
          home.homeDirectory = "/home/rakarake";
 
+         stylix.autoEnable = lib.mkForce false;
+         xdg.mimeApps.enable = lib.mkForce false;
+         
+
          # Testign this stuff out
-         home.packages = with inputs.neu-nix.packages.${system}; [
-           neuswc
-           howl
-         ];
+         #home.packages = with inputs.neu-nix.packages.${system}; [
+         #  neuswc
+         #  howl
+         #  hevel
+         #  hst
+         #];
 
-         stylix.base16Scheme = lib.mkForce "${pkgs.base16-schemes}/share/themes/decaf.yaml";
-         stylix.image = lib.mkForce ../rakarake/wallpaper.png;
-         stylix.polarity = lib.mkForce "dark";
+         #stylix.base16Scheme = lib.mkForce "${pkgs.base16-schemes}/share/themes/decaf.yaml";
+         #stylix.image = lib.mkForce ../rakarake/wallpaper.png;
+         #stylix.polarity = lib.mkForce "dark";
 
-         #wayland.windowManager.river.extraConfig = lib.mkAfter extraConfig;
-         wayland.windowManager.hyprland.extraConfig = lib.mkAfter ''
-           local prefix = "uwsm app -- "
-           for i = 1, 10 do
-             local key = i % 10 -- 10 maps to key 0
-             hl.workspace_rule({ workspace = tostring(i), default_name = tostring(i), monitor = "DP-1", persistent = true })
-             hl.workspace_rule({ workspace = tostring(i + 10), default_name = tostring(i), monitor = "DP-2", persistent = true })
-           end
-           hl.on("hyprland.start", function()
-             hl.exec_cmd(prefix .. "sleep 1; glonkers -l -t 0.1 ${../rakarake/balatro.glsl}")
-           end)
-         '';
+         ##wayland.windowManager.river.extraConfig = lib.mkAfter extraConfig;
+         #wayland.windowManager.hyprland.extraConfig = lib.mkAfter ''
+         #  local prefix = "uwsm app -- "
+         #  for i = 1, 10 do
+         #    local key = i % 10 -- 10 maps to key 0
+         #    hl.workspace_rule({ workspace = tostring(i), default_name = tostring(i), monitor = "DP-1", persistent = true })
+         #    hl.workspace_rule({ workspace = tostring(i + 10), default_name = tostring(i), monitor = "DP-2", persistent = true })
+         #  end
+         #  hl.on("hyprland.start", function()
+         #    hl.exec_cmd(prefix .. "sleep 1; glonkers -l -t 0.1 ${../rakarake/balatro.glsl}")
+         #  end)
+         #'';
        })
      ];
      inherit pkgs;
