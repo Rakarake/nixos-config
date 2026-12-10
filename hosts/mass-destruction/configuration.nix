@@ -218,7 +218,7 @@ in
         sleep-idle-seconds = 240;
       };
       "Qwen4-35B-A3B-UD-IQ4_XS" = {
-        model = "/var/cache/llama-cpp/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf";
+        model = "/var/cache/llama-cpp/Qwen4-35B-A3B-UD-IQ4_XS.gguf";
         temp = "1.0";
         top-p = "0.95";
         top-k = "20";
