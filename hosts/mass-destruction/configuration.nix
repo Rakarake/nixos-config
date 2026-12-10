@@ -217,6 +217,15 @@ in
       "*" = {
         sleep-idle-seconds = 240;
       };
+      "Qwen4-35B-A3B-UD-IQ4_XS" = {
+        model = "/var/cache/llama-cpp/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf";
+        temp = "1.0";
+        top-p = "0.95"
+        top-k = "20"
+        min-p = "0.0"
+        presence-penalty = "0.0"
+        repetition-penalty = "1.0"
+      };
       "Qwen3.8-27B-UD-Q4_K_M" = {
         model = "/var/cache/llama-cpp/Qwen3.8-27B-UD-Q4_K_M.gguf";
         temp = "1.0";
