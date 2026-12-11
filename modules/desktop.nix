@@ -434,6 +434,8 @@
       poppler-utils # Needed for pdf RAG
     ];
 
+    programs.firejail.enable = true;
+
     # Slop
     #services.hermes-agent = {
     #  enable = true;
