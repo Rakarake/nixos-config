@@ -3,7 +3,7 @@
 {
   description = "Super system amazing wow";
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unsable.url = "github:nixos/nixpkgs/nixos-unstable";
 
     # Home manager

@@ -69,12 +69,12 @@ in
     #  packages = [ pkgs.jdk21 ];
     #  path = /var/minecraftserver1;
     #})
-    (outputs.extra.statefulServerTemplate rec {
-      name = "rfu";
-      description = "lelz";
-      packages = [ pkgs.dotnet-runtime_8 ];
-      path = /var/${name};
-    })
+    #(outputs.extra.statefulServerTemplate rec {
+    #  name = "rfu";
+    #  description = "lelz";
+    #  packages = [ pkgs.dotnet-runtime_8 ];
+    #  path = /var/${name};
+    #})
     #(outputs.extra.statefulServerTemplate {
     #  name = "minecraftserverspruce";
     #  description = "A wooden minecraft server";
@@ -85,7 +85,7 @@ in
       name = "terrafirmagregz";
       description = "Terrafirmagreg modded minecraft server";
       packages = [ pkgs.jdk17 ];
-      path = /data/minecraft-servers/terrafirmagregz;
+      path = "/data/minecraft-servers/terrafirmagregz";
     })
   ];
 
@@ -335,7 +335,7 @@ in
     autoUpdateApps.enable = true;
     config = {
       dbtype = "pgsql";
-      adminpassFile = "/etc/nextcloud-admin-pass";
+      #adminpassFile = "/etc/nextcloud-admin-pass";
     };
     # HTTPS only
     https = true;
@@ -402,6 +402,10 @@ in
       };
     };
   };
+
+  # Postgres
+  services.postgresql.package = pkgs.postgresql_19;
+  services.postgresql.enable = true;
 
   # Monero, p2pool can be run using this node
   #monerod --rpc-bind-ip 0.0.0.0 --rpc-bind-port 18081 --confirm-external-bind --rpc-login monero:jxtTUdA4mHUOttW6Dqe7 --data-dir=/data/monero --zmq-pub tcp://0.0.0.0:18083 --out-peers 8 --in-peers 16 --add-priority-node=p2pmd.xmrvsbeast.com:18080 --add-priority-node=nodes.hashvault.pro:18080 --disable-dns-checkpoints --enable-dns-blocklist
