@@ -45,31 +45,31 @@ in
       name = "minecraftserver-kreate";
       description = "A not so kreative minekraft server";
       packages = [ pkgs.jdk21 ];
-      path = /data/MCservers/${name};
+      path = "/data/MCservers/${name}";
     })
     (outputs.extra.statefulServerTemplate rec {
       name = "minecraftserver-hardkraft";
       description = "Hard ASF certified gamer mode";
       packages = [ pkgs.jdk21 ];
-      path = /data/MCservers/${name};
+      path = "/data/MCservers/${name}";
     })
     (outputs.extra.statefulServerTemplate rec {
       name = "openTTDserver-massdestruction";
       description = "transporting destruction since 2024";
       packages = [ ];
-      path = /data/OpenTTDservers/${name};
+      path = "/data/OpenTTDservers/${name}";
     })
     (outputs.extra.statefulServerTemplate rec {
       name = "vintagestoryserver";
       description = "amazingular";
       packages = [ pkgs.dotnet-runtime_8 ];
-      path = /data/VintageStoryServers/${name};
+      path = "/data/VintageStoryServers/${name}";
     })
     (outputs.extra.statefulServerTemplate rec {
       name = "MDFMTG-server";
       description = "Shadow Wizard Monke Gang";
       packages = [ pkgs.jdk8 ];
-      path = /data/XMageServers/${name};
+      path = "/data/XMageServers/${name}";
     })
   ];
 
@@ -212,8 +212,8 @@ in
   services.llama-cpp = {
     enable = true;
     package = pkgs.llama-cpp.override { cudaSupport = true; };
-    port = localPorts.llama-cpp;
-    modelsPreset = {
+    settings.port = localPorts.llama-cpp;
+    settings.models-preset = (pkgs.formats.ini { }).generate "models-preset.ini" {
       "*" = {
         sleep-idle-seconds = 240;
       };
@@ -239,82 +239,11 @@ in
         top-k = "20";
         min-p = "0.0";
       };
-      #"Qwen3.8-27B-UD-Q4_K_XL" = {
-      #  ctx-size = "78000";
-      #  # Do we wanna set the context to something perticular? 180000 gives
-      #  # really bad performance.
-      #  #ctx-size = "180000";
-      #  #alias = "Qwen3.8-27B-UD-Q4_K_XL";  # display name
-      #  #hf-repo = "unsloth/Qwen3.8-27B-GGUF";
-      #  #hf-file = "Qwen3.8-27B-UD-Q4_K_XL.gguf";
-      #  model = "/var/cache/llama-cpp/Qwen3.8-27B-UD-Q4_K_XL.gguf";
-      #  mmproj = "/var/cache/llama-cpp/Qwen3.8-27B-mmproj-BF16.gguf";
-      #  # These values reccomended for "thinking mode"
-      #  temp = "1.0";
-      #  top-p = "0.95";
-      #  top-k = "20";
-      #  min-p = "0.0";
-      #};
       "gemma-4-E4B-it-Q4_K_M" = {
         model = "/var/cache/llama-cpp/gemma-4-E4B-it-Q4_K_M.gguf";
         mmproj = "/var/cache/llama-cpp/gemma-4-E4B-mmproj-BF16.gguf";
       };
-      #"Qwen3.8-27B-UD-Q4_K_M" = {
-      #  ctx-size = "12000";
-      #  sleep-idle-seconds = 240;
-      #  # Do we wanna set the context to something perticular? 180000 gives
-      #  # really bad performance.
-      #  #ctx-size = "180000";
-      #  #alias = "Qwen3.8-27B-UD-Q4_K_XL";  # display name
-      #  hf-repo = "unsloth/Qwen3.8-27B-GGUF";
-      #  hf-file = "Qwen3.8-27B-UD-Q4_K_M.gguf";
-      #  # These values reccomended for "thinking mode"
-      #  temp = "1.0";
-      #  top-p = "0.95";
-      #  top-k = "20";
-      #  min-p = "0.0";
-      #};
-      #"gemma-4-26B-A4B-it-UD-Q4_K_XL" = {
-      #  #ctx-size = "78000";
-      #  sleep-idle-seconds = 240;
-      #  hf-repo = "unsloth/gemma-4-26B-A4B-it-GGUF";
-      #  hf-file = "gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf";
-      #  temp = "1.0";
-      #  top-p = "0.95";
-      #  top-k = "64";
-      #  ctx-size = "32768";
-      #  parallel = "1";
-      #  cache-type-k = "q8_0";
-      #  cache-type-v = "q8_0";
-      #};
     };
-    #modelsPreset = {
-    #  "qwen3.8" = {
-    #    hf-repo = "ggml-org/Qwen3.8-27B-GGUF";
-    #    hf-file = "Qwen3.8-27B-UD-Q6_K_M.gguf";
-    #    alias = "qwen3.8";  # display name
-    #    # These values reccomended for "thinking mode"
-    #    #temp = "1.0";
-    #    #top-p = "0.95";
-    #    #top-k = "20";
-    #  };
-    #};
-
-    # Next nix version: use this style instead.
-    #settings = {
-    #  port = localPorts.llama-cpp;
-    #  models-preset = (pkgs.formats.ini { }).generate "models-preset.ini" {
-    #    "qwen3.8" = {
-    #      hf-repo = "ggml-org/Qwen3.8-27B-GGUF";
-    #      hf-file = "Qwen3.8-27B-UD-Q6_K_M.gguf";
-    #      alias = "qwen3.8";  # display name
-    #      # These values reccomended for "thinking mode"
-    #      #temp = "1.0";
-    #      #top-p = "0.95";
-    #      #top-k = "20";
-    #    };
-    #  };
-    #};
   };
 
   # XMage networking stuff
@@ -344,6 +273,9 @@ in
       ];
     };
   };
+
+  services.postgresql.enable = true;
+  services.postgresql.package = pkgs.postgresql_19;
 
   age.secrets.mdf-login = {
     file = ../../secrets/mdf-login.age;

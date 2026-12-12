@@ -42,6 +42,9 @@ in
       LC_CTYPE = "C";
   '';
 
+  users.users.matrix-synapse.isSystemUser = true;
+  users.users.matrix-synapse.group = "matrix-synapse";
+  users.groups.matrix-synapse = {};
   services.matrix-synapse = {
     enable = true;
     settings = {
