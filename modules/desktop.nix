@@ -29,10 +29,10 @@
       settings = {
         # Vertical tabs
         "sidebar.verticalTabs" = true;
-        # Restore previous session on startup
-        "browser.startup.page" = 3;
+        # Don't restore previous session on startup
+        "browser.startup.page" = 1;
         # Enable webgl
-        "webgl.disabled" = false;
+        #"webgl.disabled" = false;
         # Don't clear cookies and history
         "privacy.clearOnShutdown.history" = false;
         "privacy.clearOnShutdown.cookies" = false;
@@ -44,7 +44,7 @@
 
         # Change fingerprint protection.
         #"privacy.fingerprintingProtection" = false;
-        "privacy.resistFingerprinting" = false;
+        "privacy.resistFingerprinting" = true;
         #"privacy.fingerprintingProtection.overrides" = "+AllTargets,-CSSPrefersColorScheme";
       };
       profiles = {
@@ -157,6 +157,7 @@
       p7zip-rar
       inputs.glonkers.packages.${system}.default
       vkquake
+      rssguard
 
       (pkgs.writeShellScriptBin "choose-camera" ''
         scrcpy --no-window --video-source=camera --camera-size=1920x1080 --camera-facing=back --v4l2-sink=/dev/video1 --no-playback
