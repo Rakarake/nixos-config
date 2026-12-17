@@ -832,6 +832,26 @@
         "type": "github"
       }
     },
+    "laminix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs-unstable"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796331463,
+        "narHash": "sha256-98/bW15sZWR7oF4swHdjezSVoaH6MRMfv0iLYDdEtCg=",
+        "owner": "jackboykin",
+        "repo": "laminix",
+        "rev": "3f670013bb2c112691a3d4ad920071c41527eff2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jackboykin",
+        "repo": "laminix",
+        "type": "github"
+      }
+    },
     "mdf-bouncer": {
       "inputs": {
         "flake-utils": "flake-utils_4",
@@ -1312,6 +1332,7 @@
         "home-manager-unstable": "home-manager-unstable",
         "import-tree": "import-tree",
         "jovian-nixos": "jovian-nixos",
+        "laminix": "laminix",
         "mdf-bouncer": "mdf-bouncer",
         "neu-nix": "neu-nix",
         "nix-index-database": "nix-index-database",

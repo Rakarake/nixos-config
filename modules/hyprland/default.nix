@@ -1,7 +1,5 @@
 { inputs, dotfiles, ... }: {
   flake.nixosModules.hyprland = { lib, system, config, pkgs, ... }: {
-    # Monitor brightness
-    hardware.i2c.enable = true;
     # Gnome keyring
     services.gnome.gnome-keyring.enable = true;  # Keyring, dbus service to remember passwords
     hardware.bluetooth.enable = true;

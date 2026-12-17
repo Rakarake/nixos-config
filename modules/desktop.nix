@@ -119,9 +119,7 @@
     # User specific packages
     home.packages = with pkgs; [
       zathuraPkgs.zathura_pdf_mupdf
-      appimage-run
       protonup-qt
-      kdePackages.filelight
       nicotine-plus
       r2modman
       #pkgs.osu-lazer
@@ -137,7 +135,6 @@
       rclone
       #gnome-clocks
       gnupg1
-      krita
       gimp3
       #obsidian
       hieroglyphic
@@ -157,7 +154,6 @@
       p7zip-rar
       inputs.glonkers.packages.${system}.default
       vkquake
-      rssguard
 
       (pkgs.writeShellScriptBin "choose-camera" ''
         scrcpy --no-window --video-source=camera --camera-size=1920x1080 --camera-facing=back --v4l2-sink=/dev/video1 --no-playback
@@ -433,6 +429,12 @@
       kdePackages.kdenlive
       easyeffects
       poppler-utils # Needed for pdf RAG
+      rssguard
+      scrcpy
+      krita
+      kdePackages.filelight
+      keepassxc
+      appimage-run
     ];
 
     programs.firejail.enable = true;
@@ -487,6 +489,9 @@
       pinentryPackage = pkgs.pinentry-curses;
       enableSSHSupport = true;
     };
+
+    # Monitor brightness
+    hardware.i2c.enable = true;
 
     # Development man-pages for packages
     documentation.dev.enable = true;

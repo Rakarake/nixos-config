@@ -152,6 +152,12 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
+    # (mostly QT) wrapper that removes very long env vars
+    laminix = {
+      url = "github:jackboykin/laminix";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:denful/import-tree";
   };
