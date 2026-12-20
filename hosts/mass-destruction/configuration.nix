@@ -277,6 +277,24 @@ in
   services.postgresql.enable = true;
   services.postgresql.package = pkgs.postgresql_19;
 
+  # Blog pulls
+  systemd.timers."pull-blog" = {
+    wantedBy = [ "timers.target" ];
+    timerConfig = {
+      OnCalendar = "*-*-* 02:00:00";
+      Persistent = true;
+      Unit = "pull-blog.service";
+    };
+  };
+  systemd.services."pull-blog" = {
+    path = [ pkgs.git ];
+    script = "git pull /data/websites/mdf.farm/public";
+    serviceConfig = {
+      Type = "oneshot";
+      User = "rakarake";
+    };
+  };
+  
   age.secrets.mdf-login = {
     file = ../../secrets/mdf-login.age;
     owner = "nginx";
@@ -294,21 +312,21 @@ in
     locations = {
       # Website + Blog
       "/" = {
-        root = "/data/website";
+        root = "/data/websites/mdf.farm/public";
       };
-      "/api" = {
-        proxyPass = "http://localhost:3236";
-        # NOTE the secret is stored in the text file hashed with a salt,
-        # generated using htpasswd - appache tool
-        # `htpasswd -v temp MDF_Nation`, then copied
-        # into agenix manually. Clients are supposed to send the unhashed
-        # password.
-        extraConfig = ''
-          auth_basic "Restricted";
+      #"/api" = {
+      #  proxyPass = "http://localhost:3236";
+      #  # NOTE the secret is stored in the text file hashed with a salt,
+      #  # generated using htpasswd - appache tool
+      #  # `htpasswd -v temp MDF_Nation`, then copied
+      #  # into agenix manually. Clients are supposed to send the unhashed
+      #  # password.
+      #  extraConfig = ''
+      #    auth_basic "Restricted";
 
-          auth_basic_user_file ${config.age.secrets.mdf-login.path};
-        '';
-      };
+      #    auth_basic_user_file ${config.age.secrets.mdf-login.path};
+      #  '';
+      #};
     };
   };
   # Let's get sloppy!
