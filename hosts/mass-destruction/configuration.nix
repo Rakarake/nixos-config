@@ -39,7 +39,7 @@ in
   imports = [
     ./hardware-configuration.nix
     ./matrix.nix
-    #(inputs.mdf-bouncer.nixosModules.${system}.default)
+    (inputs.mdf-bouncer.nixosModules.${system}.default)
 
     (outputs.extra.statefulServerTemplate rec {
       name = "minecraftserver-kreate";
@@ -277,56 +277,39 @@ in
   services.postgresql.enable = true;
   services.postgresql.package = pkgs.postgresql_19;
 
-  # Blog pulls
-  systemd.timers."pull-blog" = {
-    wantedBy = [ "timers.target" ];
-    timerConfig = {
-      OnCalendar = "*-*-* 02:00:00";
-      Persistent = true;
-      Unit = "pull-blog.service";
-    };
-  };
-  systemd.services."pull-blog" = {
-    path = [ pkgs.git ];
-    script = "git pull /data/websites/mdf.farm/public";
-    serviceConfig = {
-      Type = "oneshot";
-      User = "rakarake";
-    };
-  };
-  
   age.secrets.mdf-login = {
     file = ../../secrets/mdf-login.age;
     owner = "nginx";
     group = "nginx";
   };
-  #services.mdf-bouncer = {
-  #  enable = true;
-  #  dstPath = "/data/website";
-  #  srcPath = "/data/website-source";
-  #  subPath = "api/";
-  #};
+  services.mdf-bouncer = {
+    enable = true;
+    srcPath = "/data/website";
+    # The destination dir this points to.
+    dstPath = "files";
+    subPath = "api";
+  };
   services.nginx.virtualHosts."mdf.farm" = {
     forceSSL = true;
     enableACME = true; # Let's encrypt TLS automated, not certbot
     locations = {
       # Website + Blog
       "/" = {
-        root = "/data/websites/mdf.farm/public";
+        root = "/data/website";
       };
-      #"/api" = {
-      #  proxyPass = "http://localhost:3236";
-      #  # NOTE the secret is stored in the text file hashed with a salt,
-      #  # generated using htpasswd - appache tool
-      #  # `htpasswd -v temp MDF_Nation`, then copied
-      #  # into agenix manually. Clients are supposed to send the unhashed
-      #  # password.
-      #  extraConfig = ''
-      #    auth_basic "Restricted";
+      "/api" = {
+        proxyPass = "http://localhost:3236";
+        # NOTE the secret is stored in the text file hashed with a salt,
+        # generated using htpasswd - appache tool
+        # `htpasswd -v temp MDF_Nation`, then copied
+        # into agenix manually. Clients are supposed to send the unhashed
+        # password.
+        extraConfig = ''
+          auth_basic "Restricted";
 
-      #    auth_basic_user_file ${config.age.secrets.mdf-login.path};
-      #  '';
-      #};
+          auth_basic_user_file ${config.age.secrets.mdf-login.path};
+        '';
+      };
     };
   };
   # Let's get sloppy!
