@@ -119,7 +119,6 @@
     # User specific packages
     home.packages = with pkgs; [
       zathuraPkgs.zathura_pdf_mupdf
-      protonup-qt
       nicotine-plus
       r2modman
       #pkgs.osu-lazer
@@ -140,13 +139,11 @@
       hieroglyphic
       #strawberry
       renderdoc
-      qbittorrent
       discord
       pkgs-unstable.yt-dlp
       pkgs-unstable.komikku
       libresprite
       blobdrop  # terminal drag-and-drop
-      moonlight-qt
       osu-lazer-bin  # official appimage version
       openrct2  # Open Roller Coaster Tycoon 2
       skim
@@ -170,7 +167,6 @@
 
       # Emulators
       #fceux -- put this in project flake instead, use retroarch for emulation
-      dolphin-emu
       #torzu
       ryubing
       (pkgs.retroarch.withCores (
@@ -184,7 +180,6 @@
       ))
 
       # Minecraft time
-      prismlauncher
       glfw3-minecraft
       jdk21
 
@@ -357,6 +352,13 @@
     #  #inputs.hermes-agent.nixosModules.default
     #];
     environment.systemPackages = with pkgs; [
+      prismlauncher
+      dolphin-emu
+      qbittorrent
+      protonup-qt
+      moonlight-qt
+      qpwgraph
+      libreoffice-qt
       libnotify # gives notify-send
       nano
       wget
@@ -398,7 +400,6 @@
       man-pages-posix
       # Is there a wine with better builtins?
       wineWow64Packages.waylandFull
-      libreoffice-qt
       hunspell # Libreoffice spelling
       hunspellDicts.sv_SE # Swedish
       hunspellDicts.en_US # American
@@ -406,7 +407,6 @@
       librewolf
       ungoogled-chromium
       thunderbird
-      qpwgraph
       ffmpeg
       waypipe
       kdePackages.okular

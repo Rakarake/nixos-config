@@ -1,13 +1,22 @@
 { inputs, ... }: {
   flake.nixosModules.kde = { lib, system, config, pkgs, ... }: {
-    #imports = [ inputs.laminix.nixosModules.default ];
-    #environment.laminix.enable = true;
+    imports = [ inputs.laminix.nixosModules.default ];
+    environment.laminix.enable = true;
     ##environment.laminix.pruneProfiles = true;
-    #environment.laminix.packages = [
-    #  "krita"
-    #  "prismlauncher"
-    #  "kdePackages.kdeconnect-kde"
-    #];
+    environment.laminix.packages = [
+      "krita"
+      "prismlauncher"
+      "kdePackages.kdeconnect-kde"
+      "prismlauncher"
+      "dolphin-emu"
+      "qbittorrent"
+      "protonup-qt"
+      "moonlight-qt"
+      "qpwgraph"
+      "libreoffice-qt"
+      "easyeffects"
+      "keepassxc"
+    ];
     services = {
       desktopManager.plasma6.enable = true;
       displayManager.plasma-login-manager.enable = true;
