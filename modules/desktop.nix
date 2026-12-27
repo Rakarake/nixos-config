@@ -21,6 +21,10 @@
         modernx
         webtorrent-mpv-hook
       ];
+      bindings = {
+        DEL = "script-message osc-visibility cycle";
+        h = "script-message osc-visibility never";
+      };
     };
 
     # Browser
@@ -163,6 +167,13 @@
       '')
       (pkgs.writeShellScriptBin "open-notes" ''
         konsole -e sh -c "cd ~/Notes/ && tmux attach -t notes || tmux new -s notes $EDITOR"
+      '')
+      (pkgs.writeShellScriptBin "watch-video-locally" ''
+        mkdir ~/Videos/Youtube || true
+        cd ~/Videos/Youtube
+        url=$(wl-paste)
+        file=$(yt-dlp --no-warnings --print after_move:filepath $url)
+        xdg-open "$file"
       '')
 
       # Emulators
