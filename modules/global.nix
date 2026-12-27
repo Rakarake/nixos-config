@@ -179,8 +179,6 @@
 
   flake.nixosModules.global = { pkgs, ... }: {
     imports = [
-      # At least make home manager available
-      inputs.home-manager-stable.nixosModules.home-manager
       inputs.agenix.nixosModules.default
     ];
 

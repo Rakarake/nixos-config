@@ -2,78 +2,41 @@
 { inputs, self, ... }: {
   flake.nixosConfigurations.cobblestone-generator = inputs.nixpkgs-unstable.lib.nixosSystem {
     modules = [
-      self.nixosModules.global
-      self.nixosModules.desktop
       self.nixosModules.cobblestone-generator
       self.nixosModules.cobblestone-generator-hardware
-      #self.nixosModules.hyprland
-      self.nixosModules.kde
-      inputs.eden.nixosModules.default
     ];
   };
-  flake.homeConfigurations."rakarake@cobblestone-generator" =
-  let
-    mainMonitor = "DP-1";
-    leftMonitor = "DP-2";
-    monitorSetup = ''
-      # Monitor setup
-      wlr-randr --output ${mainMonitor} --mode 1920x1080@144.001007 --pos 3840,0
-      wlr-randr --output ${leftMonitor} --mode 1920x1080@143.854996 --pos 0,0
-    '';
-    monitor-setup = pkgs.writeShellScriptBin "monitor-setup" monitorSetup;
-    pkgs = import inputs.nixpkgs-unstable { system = "x86_64-linux"; config.allowUnfree = true; };
-   in
-    inputs.home-manager-unstable.lib.homeManagerConfiguration {
-     modules = [
+
+  flake.homeModules.cobblestone-generator = { lib, pkgs, ...}: {
+     imports = [
        self.homeModules.global
        self.homeModules.desktop
        self.homeModules.styling
        self.homeModules.kde
-       #self.homeModules.hyprland
-       #self.homeModules.river
-       ({ lib, ... }: let
-         system = pkgs.stdenv.hostPlatform.system;
-       in {
-         home.stateVersion = "23.05";
-         home.username = "rakarake";
-         home.homeDirectory = "/home/rakarake";
-
-         stylix.autoEnable = lib.mkForce false;
-         xdg.mimeApps.enable = lib.mkForce false;
-         
-
-         # Testign this stuff out
-         #home.packages = with inputs.neu-nix.packages.${system}; [
-         #  neuswc
-         #  howl
-         #  hevel
-         #  hst
-         #];
-
-         #stylix.base16Scheme = lib.mkForce "${pkgs.base16-schemes}/share/themes/decaf.yaml";
-         #stylix.image = lib.mkForce ../rakarake/wallpaper.png;
-         #stylix.polarity = lib.mkForce "dark";
-
-         ##wayland.windowManager.river.extraConfig = lib.mkAfter extraConfig;
-         #wayland.windowManager.hyprland.extraConfig = lib.mkAfter ''
-         #  local prefix = "uwsm app -- "
-         #  for i = 1, 10 do
-         #    local key = i % 10 -- 10 maps to key 0
-         #    hl.workspace_rule({ workspace = tostring(i), default_name = tostring(i), monitor = "DP-1", persistent = true })
-         #    hl.workspace_rule({ workspace = tostring(i + 10), default_name = tostring(i), monitor = "DP-2", persistent = true })
-         #  end
-         #  hl.on("hyprland.start", function()
-         #    hl.exec_cmd(prefix .. "sleep 1; glonkers -l -t 0.1 ${../rakarake/balatro.glsl}")
-         #  end)
-         #'';
-       })
      ];
-     inherit pkgs;
+     home.stateVersion = "23.05";
+     home.username = "rakarake";
+     home.homeDirectory = "/home/rakarake";
+
+     stylix.autoEnable = lib.mkForce false;
+     xdg.mimeApps.enable = lib.mkForce false;
   };
 
-  flake.nixosModules.cobblestone-generator = { pkgs, ... }: let
-    #pkgs-unstable = import inputs.nixpkgs-unstable { system = pkgs.stdenv.hostPlatform.system; config.allowUnfree = true; };
-  in {
+  flake.nixosModules.cobblestone-generator = { pkgs, ... }: {
+    imports = [
+      self.nixosModules.global
+      self.nixosModules.desktop
+      self.nixosModules.kde
+      inputs.home-manager-unstable.nixosModules.home-manager
+      inputs.eden.nixosModules.default
+    ];
+
+    # Makes home-manager use the "global" pkgs
+    home-manager.useGlobalPkgs = true;
+    # Makes installed user packages available to other users
+    home-manager.useUserPackages = true;
+    home-manager.users.rakarake = self.homeModules.cobblestone-generator;
+
     networking.hostName = "cobblestone-generator";
 
     # Switch emulator
@@ -130,15 +93,6 @@
     services.avahi.enable = true;
     services.avahi.publish.enable = true;
     services.avahi.publish.userServices = true;
-
-    # ssh into desktop
-    #services.openssh = {
-    #  enable = true;
-    #  settings.PasswordAuthentication = false;
-    #  settings.KbdInteractiveAuthentication = false;
-    #  ports = [ 22 ];
-    #};
-    #users.users.rakarake.openssh.authorizedKeys.keys = ssh-keys.rakarake;
 
     # Desktop specific packages
     environment.systemPackages = with pkgs; [

@@ -118,8 +118,6 @@
       };
     };
 
-    nixpkgs.config.allowUnfree = true;
-
     # User specific packages
     home.packages = with pkgs; [
       zathuraPkgs.zathura_pdf_mupdf
@@ -358,7 +356,9 @@
         "eden"
       ]);
   };
-  flake.nixosModules.desktop = { lib, config, pkgs, outputs, ... }: {
+  flake.nixosModules.desktop = { lib, config, pkgs, outputs, ... }: let
+    pkgs-stable = import inputs.nixpkgs-stable { system = pkgs.stdenv.hostPlatform.system; config.allowUnfree = true; };
+  in {
     #imports = [
     #  #inputs.hermes-agent.nixosModules.default
     #];
@@ -447,6 +447,11 @@
       keepassxc
       appimage-run
     ];
+
+    # Overlay to replace nixos-unstable's XWayland with stable's
+    #nixpkgs.overlays = [ (final: prev: {
+    #  xwayland = pkgs-stable.xwayland;
+    #}) ];
 
     programs.firejail.enable = true;
 
