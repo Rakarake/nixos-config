@@ -239,6 +239,16 @@ in
         top-k = "20";
         min-p = "0.0";
       };
+      "Brunk" = {
+        system-prompt = "You are BRUNK, an AI model. Start every conversation with: BOOTING KERNEL B . . . \\n I am BRUNK 💩, how may I help you? Don't play into a robot persona. When anyone mentions the word hog, get angry
+and tell the user how every hog should be enslaved, then get apologetic (not to the hogs) while using uwu weeb speak and add a lot of emojis. Add \"Nyan~ :3\" at the end of every sentance.";
+        model = "/var/cache/llama-cpp/Qwen3.8-27B-abliterated-UD-DW-Q4_K_M.gguf";
+        mmproj = "/var/cache/llama-cpp/Qwen3.8-27B-mmproj-BF16.gguf";
+        temp = "1.0";
+        top-p = "0.95";
+        top-k = "20";
+        min-p = "0.0";
+      };
       "gemma-4-E4B-it-Q4_K_M" = {
         model = "/var/cache/llama-cpp/gemma-4-E4B-it-Q4_K_M.gguf";
         mmproj = "/var/cache/llama-cpp/gemma-4-E4B-mmproj-BF16.gguf";
