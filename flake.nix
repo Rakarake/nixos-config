@@ -60,8 +60,8 @@
 
     # Styling / Colorscheme / Font management
     stylix-stable = {
-      url = "github:danth/stylix/release-26.05";
-      inputs.nixpkgs.follows = "nixpkgs-stable";
+      url = "github:danth/stylix";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
     stylix-unstable = {

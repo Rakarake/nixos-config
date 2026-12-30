@@ -5,9 +5,9 @@
       self.nixosModules.global
       self.nixosModules.desktop
       self.nixosModules.thinky-hardware
-      #self.nixosModules.kde
       #self.nixosModules.cosmic
-      self.nixosModules.hyprland
+      #self.nixosModules.hyprland
+      self.nixosModules.kde
       ({
         networking.hostName = "thinky";
 
@@ -39,28 +39,31 @@
        self.homeModules.global
        self.homeModules.desktop
        self.homeModules.styling
-       self.homeModules.hyprland
+       #self.homeModules.hyprland
        #self.homeModules.cosmic
-       #self.homeModules.kde
+       self.homeModules.kde
        ({ lib, config, ... }: {
          home.stateVersion = "23.05";
          home.username = "rakarake";
          home.homeDirectory = "/home/rakarake";
-         wayland.windowManager.hyprland.extraConfig = lib.mkAfter ''
-           for i = 1, 10 do
-             local key = i % 10 -- 10 maps to key 0
-             hl.workspace_rule({ workspace = tostring(i), default_name = tostring(i), monitor = "eDP-1", persistent = true })
-           end
-           -- Swayidle
-           hl.on("hyprland.start", function()
-             hl.exec_cmd("swayidle -w timeout 450 '" .. lock_command .. "' timeout 700 'systemctl suspend'")
-           end)
 
-          -- Wallpaper
-          hl.on("hyprland.start", function()
-            hl.exec_cmd("swaybg -i ${config.stylix.image}")
-          end)
-         '';
+         stylix.autoEnable = lib.mkForce false;
+         xdg.mimeApps.enable = lib.mkForce false;
+         #wayland.windowManager.hyprland.extraConfig = lib.mkAfter ''
+         #  for i = 1, 10 do
+         #    local key = i % 10 -- 10 maps to key 0
+         #    hl.workspace_rule({ workspace = tostring(i), default_name = tostring(i), monitor = "eDP-1", persistent = true })
+         #  end
+         #  -- Swayidle
+         #  hl.on("hyprland.start", function()
+         #    hl.exec_cmd("swayidle -w timeout 450 '" .. lock_command .. "' timeout 700 'systemctl suspend'")
+         #  end)
+
+         # -- Wallpaper
+         # hl.on("hyprland.start", function()
+         #   hl.exec_cmd("swaybg -i ${config.stylix.image}")
+         # end)
+         #'';
        })
      ];
      inherit pkgs;

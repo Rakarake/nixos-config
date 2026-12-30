@@ -5,10 +5,12 @@
       inputs.stylix-unstable.homeModules.stylix
     ];
     # Styling
-    stylix.polarity = "light";
+    #stylix.polarity = "light";
+    stylix.polarity = "dark";
     stylix.enable = true;
     stylix.autoEnable = true;
-    stylix.base16Scheme = "${pkgs.base16-schemes}/share/themes/catppuccin-latte.yaml";
+    #stylix.base16Scheme = "${pkgs.base16-schemes}/share/themes/catppuccin-latte.yaml";
+    stylix.base16Scheme = "${pkgs.base16-schemes}/share/themes/decaf.yaml";
     stylix.image = ./rakarake/wallpaper-goblets.png;
     stylix.cursor = {
       package = pkgs.adwaita-icon-theme;

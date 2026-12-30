@@ -8,6 +8,30 @@
       self.homeModules.devenv
     ];
 
+    # Terminal
+    programs.foot = {
+      enable = true;
+      server.enable = true;
+      settings = {
+        main = {
+          term = "xterm-256color";
+          #font = "GoMono Nerd Font:size=11";
+          resize-by-cells = "false";
+        };
+        #colors-dark.alpha = lib.mkForce 0.82;
+        #colors-light.alpha = lib.mkForce 0.82;
+      };
+    };
+    stylix.targets.foot.enable = true;
+    xdg.terminal-exec = {
+      enable = true;
+      settings = {
+        default = [
+          "footclient.desktop"
+        ];
+      };
+    };
+
     # Mpv
     programs.mpv = {
       enable = true;
@@ -158,13 +182,13 @@
         scrcpy --no-window --video-source=camera --camera-size=1920x1080 --camera-facing=back --v4l2-sink=/dev/video1 --no-playback
       '')
       (pkgs.writeShellScriptBin "project-chooser" ''
-        dir=$(ls ~/Projects/ | rofi -dmenu -p "Choose project: ") && konsole -e sh -c "cd ~/Projects/$dir && tmux attach -t $dir || tmux new -s $dir"
+        dir=$(ls ~/Projects/ | rofi -dmenu -p "Choose project: ") && footclient sh -c "cd ~/Projects/$dir && tmux attach -t $dir || tmux new -s $dir"
       '')
       (pkgs.writeShellScriptBin "appimage-chooser" ''
         app=$(ls ~/Programs/AppImages/ | rofi -dmenu); appimage-run ~/Programs/AppImages/$app
       '')
       (pkgs.writeShellScriptBin "open-notes" ''
-        konsole -e sh -c "cd ~/Notes/ && tmux attach -t notes || tmux new -s notes $EDITOR"
+        footclient sh -c "cd ~/Notes/ && tmux attach -t notes || tmux new -s notes $EDITOR"
       '')
       (pkgs.writeShellScriptBin "watch-video-locally" ''
         mkdir ~/Videos/Youtube || true
@@ -200,15 +224,6 @@
       # Custom scripts
       self.packages.${pkgs.stdenv.hostPlatform.system}.collect-garbage
     ];
-
-    xdg.terminal-exec = {
-      enable = true;
-      settings = {
-        default = [
-          "footclient.desktop"
-        ];
-      };
-    };
 
     #home.pointerCursor.enable = true;
 
@@ -604,6 +619,21 @@
     # Wireshark
     programs.wireshark.enable = true;
 
+    # Printing
+    services.avahi = {
+      enable = true;
+      nssmdns4 = true;
+      openFirewall = true;
+    };
+    services.printing = {
+      enable = true;
+      drivers = with pkgs; [
+        cups-filters
+        cups-browsed
+      ];
+    };
+    services.ipp-usb.enable = true;
+
     # Firejail
     #programs.firejail.enable = true;
 
@@ -692,9 +722,6 @@
       xkb.layout = "us,se";
       xkb.variant = "";
     };
-
-    # Enable CUPS to print documents.
-    services.printing.enable = true;
 
     # Enable sound with pipewire.
     services.pulseaudio.enable = false;
