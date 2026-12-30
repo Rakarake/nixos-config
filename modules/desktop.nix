@@ -182,10 +182,10 @@
         scrcpy --no-window --video-source=camera --camera-size=1920x1080 --camera-facing=back --v4l2-sink=/dev/video1 --no-playback
       '')
       (pkgs.writeShellScriptBin "project-chooser" ''
-        dir=$(ls ~/Projects/ | rofi -dmenu -p "Choose project: ") && footclient sh -c "cd ~/Projects/$dir && tmux attach -t $dir || tmux new -s $dir"
+        dir=$(ls ~/Projects/ | rofi -matching fuzzy -dmenu -p "Choose project: ") && footclient sh -c "cd ~/Projects/$dir && tmux attach -t $dir || tmux new -s $dir"
       '')
       (pkgs.writeShellScriptBin "appimage-chooser" ''
-        app=$(ls ~/Programs/AppImages/ | rofi -dmenu); appimage-run ~/Programs/AppImages/$app
+        app=$(ls ~/Programs/AppImages/ | rofi -matching fuzzy -dmenu); appimage-run ~/Programs/AppImages/$app
       '')
       (pkgs.writeShellScriptBin "open-notes" ''
         footclient sh -c "cd ~/Notes/ && tmux attach -t notes || tmux new -s notes $EDITOR"
