@@ -33,6 +33,7 @@
       tesseract
       kdePackages.kaccounts-providers
       kdePackages.kaccounts-integration
+      kdePackages.kfind
       brightnessctl  # Laptop brightness
       ddcutil        # Monitor brightness
       tesseract      # Image text recognition

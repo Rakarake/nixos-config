@@ -461,6 +461,7 @@
       kdePackages.filelight
       keepassxc
       appimage-run
+      cantata
     ];
 
     # Overlay to replace nixos-unstable's XWayland with stable's
@@ -497,7 +498,9 @@
         #};
       
         custom = {
-          start = "${pkgs.libnotify}/bin/notify-send 'GameMode started'";
+          start = "
+            ${pkgs.libnotify}/bin/notify-send 'GameMode started'
+          ";
           end = "${pkgs.libnotify}/bin/notify-send 'GameMode ended'";
         };
       };
