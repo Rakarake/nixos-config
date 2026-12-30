@@ -177,6 +177,7 @@
       p7zip-rar
       inputs.glonkers.packages.${system}.default
       vkquake
+      imagemagick
 
       (pkgs.writeShellScriptBin "choose-camera" ''
         scrcpy --no-window --video-source=camera --camera-size=1920x1080 --camera-facing=back --v4l2-sink=/dev/video1 --no-playback
@@ -196,6 +197,21 @@
         url=$(wl-paste)
         file=$(yt-dlp --no-warnings --print after_move:filepath $url)
         xdg-open "$file"
+      '')
+      (pkgs.writeShellScriptBin "append-collage" ''
+        # Append to a temporary collage
+        wl-paste -t image/png > /tmp/clip.png
+        # top->bottom
+        # left->right: use +append
+        if ls /tmp/collage.png; then
+          magick /tmp/collage.png /tmp/clip.png -append /tmp/collage.png
+        else
+          mv /tmp/clip.png /tmp/collage.png
+        fi
+        wl-copy -t image/png < /tmp/collage.png
+      '')
+      (pkgs.writeShellScriptBin "delete-collage" ''
+        rm /tmp/collage.png
       '')
 
       # Emulators

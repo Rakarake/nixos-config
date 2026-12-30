@@ -2,7 +2,7 @@
   flake.nixosModules.kde = { lib, system, config, pkgs, ... }: {
     imports = [ inputs.laminix.nixosModules.default ];
     environment.laminix.enable = true;
-    ##environment.laminix.pruneProfiles = true;
+    environment.laminix.pruneProfiles = true;
     environment.laminix.packages = [
       "krita"
       "prismlauncher"
