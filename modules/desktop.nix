@@ -418,7 +418,7 @@
       mpv
       imv
       perf # Performance metrics
-      #inputs.nix-index-database.packages.${system}.nix-index-with-db
+      inputs.nix-index-database.packages.${system}.nix-index-with-db
       wireshark
       qemu
       nix-tree
@@ -499,9 +499,13 @@
       
         custom = {
           start = "
+            ${pkgs.kdePackages.baloo}/bin/balooctl6 suspend
             ${pkgs.libnotify}/bin/notify-send 'GameMode started'
           ";
-          end = "${pkgs.libnotify}/bin/notify-send 'GameMode ended'";
+          end = "
+            ${pkgs.kdePackages.baloo}/bin/balooctl6 resume
+            ${pkgs.libnotify}/bin/notify-send 'GameMode ended'
+          ";
         };
       };
     };
